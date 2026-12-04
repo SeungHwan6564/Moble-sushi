@@ -1,0 +1,16 @@
+# Visual Studio 설정과 빌드 출력
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.sln.docstates
+
+# 개인 인증 정보
+.env
+.env.*
+!.env.example
+
+# 운영체제 임시 파일
+Thumbs.db
+.DS_Store
