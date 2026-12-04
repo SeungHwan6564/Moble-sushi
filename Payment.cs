@@ -207,6 +207,12 @@ namespace Kiosk
                     return;
                 }
 
+                if (!KioskSession.IsTakeout && KioskSession.TableNumber.HasValue)
+                {
+                    string tableCode = $"T{KioskSession.TableNumber.Value:00}";
+                    TableStateStore.Release(tableCode);
+                }
+
                 MessageBox.Show(
                     $"결제가 완료되었습니다.\n\n영수증 번호: {response.ReceiptNo}\n결제 금액: {response.TotalAmount:N0}원\n적립 포인트: {response.EarnedPoint:N0}P",
                     "결제 완료",
