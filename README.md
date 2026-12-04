@@ -13,7 +13,32 @@
 > 주문 접수부터 결제, 웨이팅, 회원·포인트 및 매장 운영 관리까지  
 > 하나의 시스템으로 구현한 5인 팀 프로젝트입니다.
 
+## 전체 프로젝트 받기와 실행
+
+저장소의 **main**에서 **Code → Download ZIP**으로 받으면 네 프로그램이 함께 들어 있습니다. Windows의 Visual Studio에서 **.NET 데스크톱 개발** 환경을 준비하고, 루트의 [Moble-sushi.sln](Moble-sushi.sln)을 열어 빌드합니다. 프로젝트는 .NET 6 Windows Forms를 사용하며 키오스크는 Windows Media Player COM 구성 요소가 필요합니다.
+
+| 프로그램 | 실행 프로젝트 |
+| --- | --- |
+| 관리자·TCP 서버 | [admin/SushiKioskAdmin/SushiKioskAdmin.csproj](admin/SushiKioskAdmin/SushiKioskAdmin.csproj) |
+| 키오스크 | [kiosk/Kiosk.csproj](kiosk/Kiosk.csproj) |
+| 앱 | [app/sushi/sushi/sushi.csproj](app/sushi/sushi/sushi.csproj) |
+| 웨이팅 | [waiting/SushiMobleWaiting/SushiMobleWaiting/SushiMobleWaiting.csproj](waiting/SushiMobleWaiting/SushiMobleWaiting/SushiMobleWaiting.csproj) |
+
+1. 관리자 프로젝트를 시작해 9000번 포트의 TCP 서버를 준비합니다. 빌드 시 루트의 메뉴 사진을 관리자 출력 폴더에 복사하며, CSV 초기 데이터는 출력 폴더에 해당 파일이 없을 때만 복사합니다.
+2. [키오스크 접속 설정](kiosk/AdminServerClient.cs)과 [앱 접속 설정](app/sushi/sushi/TcpClient.cs)의 서버 IP를 관리자 PC의 주소에 맞춥니다. 같은 PC에서 시험할 때는 127.0.0.1을 사용할 수 있습니다. 기존 기본값은 192.168.0.62이며 포트는 9000입니다.
+3. Visual Studio에서 실행할 프로젝트를 **시작 프로젝트로 설정**한 뒤 실행합니다. 여러 프로그램을 함께 실행하려면 솔루션 속성에서 여러 시작 프로젝트를 지정합니다.
+4. 키오스크와 웨이팅은 같은 Windows 계정의 `%LOCALAPPDATA%/SushiMoble/table_state.json`으로 테이블 상태를 공유합니다. 매장 주문 결제 성공 후 테이블을 비우는 수정이 [kiosk/Payment.cs](kiosk/Payment.cs)에 포함돼 있습니다.
+5. 문자 기능을 사용할 때는 웨이팅 프로세스가 읽을 수 있도록 `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`, `SOLAPI_SENDER_NUMBER` 환경 변수를 설정합니다.
+
+`app/WinFormsApp1`과 `app/workbench`는 기존 브랜치에 함께 있던 참고 프로젝트로 보존했습니다. 위 통합 솔루션의 앱 실행 대상은 `app/sushi/sushi`입니다. 원본의 [`user` 브랜치](https://github.com/nowonjong/Moble/tree/user)는 8월 19일 키오스크 이전 버전입니다. 파일·기능을 비교해 현재 실행에 추가로 필요한 내용이 없는 것을 확인했으며, 통합 키오스크에는 결제 후 테이블 해제가 복원된 최신 `키오스크` 브랜치를 사용합니다.
+
 ---
+
+## 통합 확인
+
+2026년 12월 4일, 루트 솔루션에서 관리자·키오스크·앱·웨이팅 네 프로젝트의 Release 빌드가 모두 성공했습니다. 기존 .NET 6·COM 참조·코드 경고는 남아 있습니다. 폴더 이동 시 프로그램 소스와 리소스를 대조하고 관리자 출력 폴더의 초기 CSV와 메뉴 이미지 복사도 확인했습니다.
+
+실제 주문·결제 서버·SMS를 연결한 전체 운영 시험은 이번 구조 통합에 포함하지 않았습니다.
 
 ## 📑 목차
 
@@ -21,7 +46,7 @@
 - [기술 스택](#-기술-스택)
 - [전체 시스템 구성](#-전체-시스템-구성)
 - [프로그램 구성](#-프로그램-구성)
-- [브랜치 바로가기](#-브랜치-바로가기)
+- [프로그램 폴더 바로가기](#-프로그램-폴더-바로가기)
 - [주요 시스템 흐름](#-주요-시스템-흐름)
 - [팀 구성 및 역할](#-팀-구성-및-역할)
 - [프로젝트 구조](#-프로젝트-구조)
@@ -61,8 +86,7 @@
           주문 / 회원 / 포인트 / 매출
 ```
 
-각 프로그램은 담당자별 브랜치에서 개발하고  
-프로그램 간 통신과 데이터 구조를 맞추어 하나의 통합 시스템으로 구성했습니다.
+각 프로그램은 담당자별 브랜치에서 개발했으며, 현재 main에서는 프로그램별 폴더로 모아 관리합니다. 프로그램 간 통신과 데이터 구조를 맞추어 하나의 통합 시스템으로 구성했습니다.
 
 ---
 
@@ -144,7 +168,7 @@ Sushi Store Management System
 - 매출 리포트
 - CSV 기반 데이터 관리
 
-➡️ **[`admin` 브랜치에서 코드 및 상세 README 보기](../../tree/admin)**
+➡️ **[`admin` 폴더에서 코드 및 상세 README 보기](admin/)**
 
 ---
 
@@ -165,7 +189,7 @@ Sushi Store Management System
 - 결제 완료 처리
 - 테이블 주문 연동
 
-➡️ **[`키오스크` 브랜치에서 코드 보기](../../tree/키오스크)**
+➡️ **[`키오스크` 폴더에서 코드 보기](kiosk/)**
 
 ---
 
@@ -184,7 +208,7 @@ Sushi Store Management System
 - 주문 상태 조회
 - 회원 및 포인트 정보 조회
 
-➡️ **[`app` 브랜치에서 코드 보기](../../tree/app)**
+➡️ **[`app` 폴더에서 코드 보기](app/)**
 
 ---
 
@@ -203,22 +227,22 @@ Sushi Store Management System
 - 입장 순서 관리
 - SOLAPI SMS 입장 안내
 
-➡️ **[`waiting` 브랜치에서 코드 보기](../../tree/waiting)**
+➡️ **[`waiting` 폴더에서 코드 보기](waiting/)**
 
 ---
 
-# 🌿 브랜치 바로가기
+# 🌿 프로그램 폴더 바로가기
 
-프로그램별 담당 영역을 분리하여 브랜치 단위로 개발했습니다.
+담당 브랜치에서 개발한 프로그램을 현재 main의 프로그램별 폴더로 모았습니다.
 
-| Branch | 프로그램 | 바로가기 |
+| 폴더 | 프로그램 | 바로가기 |
 |---|---|---|
-| `admin` | 관리자 프로그램 | **[Admin →](../../tree/admin)** |
-| `키오스크` | 키오스크 프로그램 | **[Kiosk →](../../tree/키오스크)** |
-| `app` | 모바일 앱 | **[App →](../../tree/app)** |
-| `waiting` | 웨이팅 프로그램 | **[Waiting →](../../tree/waiting)** |
+| `admin` | 관리자 프로그램 | **[Admin →](admin/)** |
+| `kiosk` | 키오스크 프로그램 | **[Kiosk →](kiosk/)** |
+| `app` | 모바일 앱 | **[App →](app/)** |
+| `waiting` | 웨이팅 프로그램 | **[Waiting →](waiting/)** |
 
-> 각 브랜치에서 담당 프로그램의 실제 소스 코드를 확인할 수 있습니다.
+> 각 폴더에서 프로그램의 실제 소스 코드를 확인할 수 있습니다.
 
 ---
 
@@ -417,7 +441,7 @@ CSV
 ```
 
 세부적인 CSV 구조와 주문 처리 방식은  
-[`admin` 브랜치 README](../../tree/admin)에서 확인할 수 있습니다.
+[`admin` 폴더 README](admin/)에서 확인할 수 있습니다.
 
 ---
 
@@ -441,41 +465,30 @@ CSV
 # 📂 프로젝트 구조
 
 ```text
-Sushi Store Management System
-│
-├── main
-│   ├── README.md
-│   └── docs/
-│       └── images/
-│           └── system-architecture.png
-│
-├── admin
-│   ├── 관리자 프로그램
-│   └── README.md
-│
-├── 키오스크
-│   └── 키오스크 프로그램
-│
-├── app
-│   └── 모바일 앱
-│
-└── waiting
-    └── 웨이팅 프로그램
+Moble-sushi/
+├── Moble-sushi.sln         # 전체 프로그램을 여는 솔루션
+├── admin/                 # 관리자·TCP 서버
+├── kiosk/                 # 키오스크
+├── app/                   # 앱과 기존 참고 프로젝트
+├── waiting/               # 웨이팅
+├── MenuImages/            # 관리자 공용 메뉴 이미지
+├── docs/
+└── *.csv                  # 초기 데이터
 ```
 
 ---
 
 # 🔎 Source Code
 
-각 프로그램의 실제 구현 코드는 담당 브랜치에서 확인할 수 있습니다.
+각 프로그램의 실제 구현 코드는 위의 프로그램별 폴더에서 확인할 수 있습니다.
 
-**[Admin](../../tree/admin)** ·
-**[Kiosk](../../tree/키오스크)** ·
-**[App](../../tree/app)** ·
-**[Waiting](../../tree/waiting)**
+**[Admin](admin/)** ·
+**[Kiosk](kiosk/)** ·
+**[App](app/)** ·
+**[Waiting](waiting/)**
 
 관리자 프로그램의 TCP 서버, 주문 처리 및 CSV 데이터 구조에 대한  
-상세 설명은 **[Admin README](../../tree/admin)**에서 확인할 수 있습니다.
+상세 설명은 **[Admin README](admin/)**에서 확인할 수 있습니다.
 
 ---
 
