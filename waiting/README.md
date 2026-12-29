@@ -18,7 +18,7 @@
 
 팀 저장소에는 제가 구현한 코드가 제 계정이 아닌 다른 계정으로 올라갔습니다. 그래서 커밋 작성자와 실제 구현 담당자가 다릅니다.
 
-- 웨이팅 프로그램: [`1e98b43`](https://github.com/SeungHwan6564/Moble-sushi/commit/1e98b436bd6f6f118cf45c95066978a483c08585) (ChoMinKyeong13 계정으로 업로드)
+- 웨이팅 프로그램: [`0a6091a`](https://github.com/SeungHwan6564/Moble-sushi/commit/0a6091a2a7337473d98ede8bac3f93b08d233443) (팀 원본 저장소에는 다른 계정으로 올라가 있어, 이 저장소에서 작성자 정보를 정정함)
 - 키오스크의 테이블 상태 공유: [`9ae7272`](https://github.com/SeungHwan6564/Moble-sushi/commit/9ae7272ed49f490ffd54b87935893560c458c70c) (함동윤 계정으로 병합)
 - 결제 후 테이블 해제 복구: [`6d7efc5`](https://github.com/SeungHwan6564/Moble-sushi/commit/6d7efc570af9f3487d223ed8ea669f1b822563a6) (본인 계정으로 커밋)
 
